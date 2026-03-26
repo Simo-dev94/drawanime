@@ -1,18 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Draw Anime Support</title>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draw Anime Support</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #2c5364);
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        top: 50%;
+        transform: translateY(-50%);
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+        font-size: 40px;
+        margin-bottom: 10px;
+        animation: slideDown 1s ease;
+    }
+
+    p {
+        font-size: 18px;
+        opacity: 0.9;
+    }
+
+    .card {
+        margin: 30px auto;
+        padding: 20px;
+        width: 300px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .email {
+        font-size: 20px;
+        font-weight: bold;
+        color: #00eaff;
+        margin-top: 10px;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: #00eaff;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #00c3cc;
+        transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    @keyframes slideDown {
+        from {transform: translateY(-30px); opacity: 0;}
+        to {transform: translateY(0); opacity: 1;}
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
 </head>
-<body style="font-family: Arial; text-align: center; padding: 40px;">
-    <h1>Draw Anime Support</h1>
+
+<body>
+
+<div class="container">
+    <h1>🎨 Draw Anime Support</h1>
     
-    <p>If you need help with the app, please contact us:</p>
-    
-    <p><strong>Email:</strong> your@email.com</p>
-    
+    <p>Need help? We're here for you!</p>
+
+    <div class="card">
+        <p>Contact us via email:</p>
+        <div class="email">your@email.com</div>
+        <button class="btn" onclick="sendMail()">Contact Support</button>
+    </div>
+
     <p>We usually respond within 24-48 hours.</p>
-    
-    <p>Thank you for using Draw Anime!</p>
+</div>
+
+<script>
+function sendMail() {
+    window.location.href = "mailto:your@email.com";
+}
+</script>
+
 </body>
 </html>
